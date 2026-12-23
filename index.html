@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yunxiang Yang · Transportation AI | University of Georgia</title>
 <meta name="description" content="Yunxiang Yang studies traffic video understanding, cooperative perception, and transportation safety at the University of Georgia.">
-<link rel="stylesheet" href="site.css?v=mobile-roads"></head>
+<link rel="stylesheet" href="site.css?v=conflict-zone"></head>
 <body id="top">
 <header><a href="#top"><img src="name.png" alt="杨云翔"></a><nav><a href="#bio">Bio</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></header>
 <main>
@@ -14,12 +14,12 @@
 </defs><rect width="100%" height="100%" fill="url(#grid)"/><g fill="none"><use href="#roads" stroke="#b0c9db" stroke-width="7"/><use href="#roads" stroke="#fcfcfa" stroke-width="5"/><use href="#roads" stroke="#80a6c3" stroke-dasharray="4 5"/><use href="#roads" stroke="#2071bc" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 193" class="trace"/></g></svg>
 <div><small>Ph.D. Candidate &nbsp; / &nbsp; University of Georgia</small>
 <h1>Yunxiang Yang</h1>
-<p class="intro">I study how roadside and vehicle cameras can work together to warn drivers about hazards they can’t yet see.</p>
+<p class="intro">I study how roadside infrastructure and connected vehicles can share information to warn drivers of hazards they can’t yet see.</p>
 <div class="links"><a href="mailto:yyang117@uga.edu"><svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="18" height="14" rx="2"/><path d="M2 3l8 6 8-6"/></svg>yyang117@uga.edu</a><a href="https://scholar.google.com/citations?user=GCZtn34AAAAJ">Google Scholar</a><a href="https://github.com/winstonyang117">GitHub</a><a href="https://www.linkedin.com/in/yunxiang-yang-505324203/">LinkedIn</a></div></div>
 <img width="244" class="portrait" src="self.jpg" alt="Yunxiang Yang"></div>
 <section class="bio" id="bio"><h2>Bio</h2><div>
 <p>I’m a Ph.D. candidate in Resilient Infrastructure and Systems at the <a href="https://www.uga.edu/">University of Georgia</a>. I work with <a href="https://engineering.uga.edu/team_member/jidong-yang/">Dr. Jidong J. Yang</a> in the Smart Mobility and Infrastructure Lab, where I study cooperative perception and build vision-language models for traffic safety.</p>
-<p>I started by asking where to place traffic sensors across Georgia. Now I use video to study how a near miss unfolds and how early a vehicle could have seen it coming. Before joining UGA, I worked as a data scientist at UPS on delivery analytics. I hold an M.S. in electrical engineering from Stevens Institute of Technology.</p>
+<p>I first studied how to optimize traffic sensor placement in Georgia, accounting for both the existing road network and its future expansion. Now I use video to study how a near miss unfolds and how early a vehicle could have seen it coming. Before joining UGA, I worked as a data scientist at UPS on delivery analytics. I hold an M.S. in electrical engineering from Stevens Institute of Technology.</p>
 </div></section>
 <section id="research">
 <div class="head"><h2>Current research</h2><a class="minor" href="#studies">More projects ↓</a></div>
@@ -27,37 +27,12 @@
 <div class="storyhead"><small>Camera-only cooperative perception</small><h3 id="title-cooperation">Will the vehicle see the conflict in time?</h3></div>
 <figure>
 <div class="player">
-<video width="1920" height="1080" muted loop playsinline controls preload="none" poster="media/cooperation.jpg" src="media/cooperation.mp4" aria-label="Cooperative perception demonstration" aria-describedby="caption-cooperation">Your browser cannot play this video.</video>
+<video width="1920" height="1080" muted loop playsinline controls preload="none" poster="media/cooperation.jpg?v=conflict-zone" src="media/cooperation.mp4?v=conflict-zone" aria-label="Cooperative perception demonstration" aria-describedby="caption-cooperation">Your browser cannot play this video.</video>
 </div>
-<figcaption id="caption-cooperation">Camera-only simulation · The translucent car shows a predicted position. The C-V2X message and timing are illustrative.</figcaption>
+<figcaption id="caption-cooperation">Camera-only simulation · The translucent car shows a predicted position. The C-V2X message and timing are illustrative. Vehicle models by <a href="https://3dassets.dev/packs/car-park-and-road-vehicle-fleet">3DAssets</a>.</figcaption>
 </figure>
-<div class="description"><p>Can a predictive world model anticipate when a vehicle’s cameras will miss a future conflict until it’s too late to warn the driver? I study how little information a roadside unit needs to send over a real C-V2X link to recover a timely warning.</p><div class="fact">The crosswalk is clear now. The pedestrian and car are both projected to reach <b>zone C7 at 4.00 s</b>. The model also predicts when the van will stop blocking the driver’s view. That happens <b>0.76 s too late</b> in this example.</div><div class="read"><a href="#timing">Test the message below ↓</a></div></div>
-</article><div class="timing" id="timing">
-<div class="horizon">
-<div class="row"><h4>What does the vehicle need to know?</h4></div>
-<div class="assume">Compare three ways to warn the same vehicle.</div>
-<div class="choices" role="group" aria-label="Choose the information available to the vehicle">
-<button type="button" data-mode="vehicle" aria-pressed="false">Vehicle only</button>
-<button type="button" data-mode="now" aria-pressed="false">C7 now</button>
-<button type="button" data-mode="forecast" aria-pressed="true">C7 + time window</button>
-</div>
-<div class="scale" aria-hidden="true"><div class="elapsed"></div><div class="limit"></div></div>
-<div class="limits"><span>0 s</span><span>Warn by 1.50 s</span><span>2.50 s</span></div>
-<div id="outcome" role="status">Warning at 1.00 s, 0.50 s early.</div>
-</div>
-<div class="explain">
-<div class="row"><label for="delay">C-V2X delay</label><output for="delay" id="delayValue">200 ms</output></div>
-<input type="range" id="delay" min="50" max="1200" step="50" value="200" aria-label="One-way message delay in milliseconds">
-<div id="budget">C7 will be occupied from 3.20 to 4.80 s. The vehicle expects to arrive at 4.00 s.</div>
-<div class="timinglinks"><button class="cue" type="button">Replay the handoff ↑</button><button id="reset" type="button">Reset</button></div>
-</div>
-<details class="method"><summary>How the timing and message are defined</summary>
-<div class="notes">
-<p><b>Prediction.</b> The vehicle’s front bumper starts 27.2 m from the crossing at 6.8 m/s. The pedestrian is 5.6 m from the vehicle’s path and walks at 1.4 m/s. Both reach the same point at 4.00 s. C7 spans 1.12 m on either side of the path. The pedestrian enters at 3.20 s and exits at 4.80 s.</p>
-<p><b>Visibility.</b> A parked van blocks the line from the vehicle camera to the pedestrian’s center until 2.26 s. With an assumed 1.50 s response and constant 3.4 m/s² deceleration, the last warning time in this simplified calculation is 4.00 − 1.50 − 6.8/(2 × 3.4) = 1.50 s.</p>
-<p><b>Communication.</b> The roadside unit (RSU) and on-board unit (OBU) share a zone map and clock. The RSU sends one message at 0.80 s. The OBU checks whether its arrival falls within the occupied interval. Of the three choices, only the forecast gives enough information for an early warning. The smallest possible payload remains a research question.</p>
-<p><b>Scope.</b> This open-loop simulation keeps both paths fixed. It illustrates the proposed model’s task using constant velocities and a visibility calculation. The film uses 200 ms of delay. The slider changes the calculation below the film. These are illustrative values, independent of field measurements. Vehicle meshes come from <a href="https://3dassets.dev/packs/car-park-and-road-vehicle-fleet">3DAssets</a>.</p>
-</div></details></div>
+<div class="description"><p>Can a predictive world model anticipate when a vehicle’s cameras will miss a future conflict until it’s too late to warn the driver? I study how little information a roadside unit needs to send over a real C-V2X link to recover a timely warning.</p></div>
+</article>
 </section>
 <section id="studies">
 <div class="head"><h2>Research by paper</h2><a class="minor" href="#publications">All eight papers ↓</a></div>
@@ -218,4 +193,4 @@
 </section></main>
 <footer id="contact"><div><h2>Contact</h2><a href="mailto:yyang117@uga.edu">yyang117@uga.edu</a></div><address>Smart Mobility and Infrastructure Lab<br>714 Boyd GSRC, 200 D. W. Brooks Drive<br>Athens, GA 30602, USA</address><a href="#top">Back to top ↑</a></footer>
 <dialog id="viewer" aria-label="Enlarged research video"></dialog>
-<script src="site.js"></script></body></html>
+<script src="site.js?v=conflict-zone"></script></body></html>

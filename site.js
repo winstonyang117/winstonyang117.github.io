@@ -15,27 +15,6 @@ function setButton(el,id,label){
  el.setAttribute('aria-label',label)
  el.title=label
 }
-const timing=$('timing')
-let mode='forecast'
-function timingDemo(){
- const d=Number($('delay').value),delivery=800+d
- const arrival=mode==='forecast'?Math.min(delivery,2260):2260
- const margin=1500-arrival,seconds=v=>(v/1000).toFixed(2)+' s'
- $('delayValue').textContent=mode==='vehicle'?'Off':d+' ms'
- $('delay').disabled=mode==='vehicle'
- $('delay').setAttribute('aria-valuetext',d+' milliseconds')
- timing.style.setProperty('--deadline','60%')
- timing.style.setProperty('--elapsed',(arrival/25)+'%')
- timing.classList.toggle('late',margin<0)
- $('budget').textContent=mode==='vehicle'?'The van blocks the camera until 2.26 s. The vehicle must wait for its own view.':mode==='now'?'“C7 is empty” arrives at '+seconds(delivery)+'. It says nothing about the vehicle’s arrival at 4.00 s, so the camera still has to spot the pedestrian.':'“C7 occupied from 3.20 to 4.80 s” arrives at '+seconds(delivery)+'. The vehicle’s 4.00 s arrival falls inside that window.'
- $('outcome').textContent='Warning at '+seconds(arrival)+', '+(margin===0?'right at the deadline.':seconds(Math.abs(margin))+(margin>0?' early.':' late.'))
- timing.querySelector('.cue').textContent=mode==='vehicle'?'Inspect the clear view ↑':mode==='now'?'Inspect the empty zone ↑':'Inspect the C-V2X link ↑'
- for(const el of timing.querySelectorAll('button[data-mode]'))el.setAttribute('aria-pressed',el.dataset.mode===mode)
-}
-timing.querySelectorAll('button[data-mode]').forEach(el=>el.onclick=()=>{mode=el.dataset.mode;timingDemo()})
-$('delay').oninput=timingDemo
-$('reset').onclick=()=>{$('delay').value='200';mode='forecast';timingDemo()}
-timingDemo()
 const records=[["Pre-recognition",270,[0.509375,0.2125,0.534375,0.275],[0.49375,0.091667,0.534375,0.15],"The cyclist enters the intersection.","The sedan is still behind the cyclist."],["Recognition",315,[0.509375,0.170833,0.534375,0.25],[0.49375,0.091667,0.534375,0.15],"The sedan advances.","The gap between the two narrows."],["Judgment",360,[0.509375,0.170833,0.534375,0.25],[0.49375,0.091667,0.534375,0.15],"Their paths converge.","The cyclist moves into the sedan’s path."],["Action",435,[0.509375,0.2375,0.54375,0.275],[0.40625,0.216667,0.503125,0.333333],"The sedan reaches the crosswalk.","The cyclist is still crossing in front of it."],["Avoidance",540,[0.5625,0.325,0.609375,0.416667],[0.40625,0.283333,0.559375,0.466667],"The sedan stops beside the bicycle.","The fallen bicycle suggests a collision."]]
 const riskLevels=['Low','Medium','High','High','High']
 const keyPoints={
@@ -49,9 +28,9 @@ const keyPoints={
  ],
  cooperation:[
   'The roadside camera sees the pedestrian. The van still blocks the vehicle’s camera.',
-  'The crossing is empty now. The pedestrian will occupy C7 from 3.20 to 4.80 s, including the vehicle’s 4.00 s arrival.',
+  'The model predicts the pedestrian will be in the conflict zone from 3.20 to 4.80 s. The vehicle will reach it at 4.00 s.',
   'The world model predicts a clear line of sight at 2.26 s. The last timely warning is at 1.50 s.',
-  'At 0.80 s the roadside unit sends the zone ID and its predicted occupied interval to the on-board unit.',
+  'At 0.80 s, the roadside unit tells the vehicle which conflict zone the pedestrian will enter and when it will be occupied.',
   'The message arrives at 1.00 s. The vehicle checks its arrival against that interval and issues a warning 0.50 s early.',
   'Without the message, the first clear view comes 0.76 s too late.'
  ],
@@ -230,13 +209,6 @@ for(const wrap of document.querySelectorAll('.player')){
   p.summary.className='chapter-note'
   wrap.after(row,p.summary)
  }
- if(key==='cooperation'){
-  timing.querySelector('.cue').onclick=()=>{
-   goTo(mode==='vehicle'?15.75:mode==='now'?1.7:8.37)
-   wrap.scrollIntoView({block:'center'})
-  }
- }
-
  if(key==='coa'){
   const film=document.createElement('div')
   film.className='film'
